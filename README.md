@@ -22,7 +22,7 @@ Loot table entries use `block|namespace:loot_table`. Block entries may use `ore:
 
 ## Build
 
-The project uses ForgeGradle 2.3 and the supplied GokiStats JAR in `libs/`:
+The project uses ForgeGradle 5.1 and the supplied GokiStats JAR in `libs/`. Forge 1.12.2 publishes the `userdev3` artifact; ForgeGradle 2.3 requests the obsolete `userdev` artifact and therefore cannot resolve Forge 14.23.5.2860. The workflow uses Gradle 7.3.3 with Java 8:
 
 ```sh
 gradle build
@@ -32,4 +32,4 @@ The generated JAR is in `build/libs/`.
 
 ## Validation status and limitations
 
-The project was source-reviewed against the supplied GokiStats 1.2.9 JAR. This environment does not contain a working ForgeGradle 2.3 installation or Minecraft/Forge development runtime, so the full Forge build and in-game client/server tests have **not** been run. The bytecode hooks are narrow and fail open (if a target method does not match, the original GokiStats bytecode is retained). Check startup output for `[MTweaker-GokiStats] Applied runtime hooks` for each target class; a `WARNING: no hook applied` means that feature will remain unpatched. Test on a backup world before production use.
+The project was source-reviewed against the supplied GokiStats 1.2.9 JAR. This environment does not contain a working ForgeGradle build runtime or Minecraft/Forge development runtime, so the full Forge build and in-game client/server tests have **not** been run. The bytecode hooks are narrow and fail open (if a target method does not match, the original GokiStats bytecode is retained). Check startup output for `[MTweaker-GokiStats] Applied runtime hooks` for each target class; a `WARNING: no hook applied` means that feature will remain unpatched. Test on a backup world before production use.

@@ -1,19 +1,42 @@
 buildscript {
-    repositories { jcenter(); maven { url = 'https://maven.minecraftforge.net' } }
-    dependencies { classpath 'net.minecraftforge.gradle:ForgeGradle:2.3-SNAPSHOT' }
+    repositories {
+        mavenCentral()
+        maven { url = 'https://maven.minecraftforge.net' }
+    }
+    dependencies {
+        // Forge 1.12.2 now publishes UserDev 3 artifacts. ForgeGradle 2.3
+        // requests the obsolete -userdev artifact; ForgeGradle 5.1 consumes -userdev3.
+        classpath 'net.minecraftforge.gradle:ForgeGradle:5.1.+'
+    }
 }
-apply plugin: 'net.minecraftforge.gradle.forge'
-version = '1.1.0'
+
+apply plugin: 'java'
+apply plugin: 'net.minecraftforge.gradle'
+
+version = '1.2.1'
 group = 'com.gokistatsaddon'
 archivesBaseName = 'GokiStatsConfigAddon'
 sourceCompatibility = targetCompatibility = '1.8'
-minecraft {
-    version = '1.12.2-14.23.5.2860'
-    runDir = 'run'
-    mappings = 'stable_39'
+
+repositories {
+    mavenCentral()
+    maven { url = 'https://maven.minecraftforge.net' }
 }
-repositories { flatDir { dirs 'libs' } }
-dependencies { deobfCompile name: 'GokiStats-1.2.9-1.12.2-swimfix' }
+
+minecraft {
+    mappings channel: 'stable', version: '39-1.12'
+}
+
+dependencies {
+    minecraft 'net.minecraftforge:forge:1.12.2-14.23.5.2860'
+    implementation fg.deobf(files('libs/GokiStats-1.2.9-1.12.2-swimfix.jar'))
+}
+
+// Forge 1.12.2 expects resources alongside the compiled classes when running
+// from the development classpath.
+sourceSets.all {
+    output.resourcesDir = output.classesDirs.files.iterator().next()
+}
 
 jar {
     manifest {
