@@ -1,0 +1,26 @@
+buildscript {
+    repositories { jcenter(); maven { url = 'https://maven.minecraftforge.net' } }
+    dependencies { classpath 'net.minecraftforge.gradle:ForgeGradle:2.3-SNAPSHOT' }
+}
+apply plugin: 'net.minecraftforge.gradle.forge'
+version = '1.1.0'
+group = 'com.gokistatsaddon'
+archivesBaseName = 'GokiStatsConfigAddon'
+sourceCompatibility = targetCompatibility = '1.8'
+minecraft {
+    version = '1.12.2-14.23.5.2860'
+    runDir = 'run'
+    mappings = 'stable_39'
+}
+repositories { flatDir { dirs 'libs' } }
+dependencies { deobfCompile name: 'GokiStats-1.2.9-1.12.2-swimfix' }
+
+jar {
+    manifest {
+        attributes(
+            'FMLCorePlugin': 'com.gokistatsaddon.coremod.AddonLoadingPlugin',
+            'FMLCorePluginContainsFMLMod': 'true',
+            'ForceLoadAsMod': 'true'
+        )
+    }
+}
